@@ -1641,3 +1641,19 @@ body {
 .entertainment-device[data-device-id="tv"] .device-icon {
     background: linear-gradient(145deg, rgba(33, 150, 243, 0.1), rgba(33, 150, 243, 0.05));
 }
+.command-item[data-command] {
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: .5rem;
+    padding: .55rem .75rem;
+    margin: .25rem;
+}
+.device-icons button.device-icon { color: inherit; border: 0; cursor: pointer; }
+#commandForm { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+#commandForm label { flex-basis: 100%; }
+#typedCommand { flex: 1; min-width: 0; padding: .5rem; font: inherit; }
+#activityFeed { padding-left: 1.25rem; }

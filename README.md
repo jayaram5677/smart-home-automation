@@ -15,7 +15,7 @@ node scripts/build-demo.mjs
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open http://localhost:8000. For voice control, try “turn on the main light” in the living room or “go to kitchen.” Manual controls work without microphone access.
+Open http://localhost:8000. For voice control, try “turn on the main light” in the living room or “go to kitchen.” Manual controls, clickable command examples, and typed commands work without microphone access. The voice panel reports recognition errors and lets you retry manually.
 
 ## Flask prototype
 

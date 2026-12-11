@@ -24,9 +24,9 @@
         </header>
 
         <div class="room-navigation">
-            <button class="room-nav-btn active" data-room="living-room">Living Room</button>
-            <button class="room-nav-btn" data-room="bedroom">Bedroom</button>
-            <button class="room-nav-btn" data-room="kitchen">Kitchen</button>
+            <button class="room-nav-btn active" data-room="living-room" data-icon="fa-couch">Living Room</button>
+            <button class="room-nav-btn" data-room="bedroom" data-icon="fa-bed">Bedroom</button>
+            <button class="room-nav-btn" data-room="kitchen" data-icon="fa-utensils">Kitchen</button>
         </div>
 
         <main class="main-content">
@@ -49,7 +49,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Main Light">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -64,7 +64,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Floor Lamp">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -83,7 +83,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Smart TV">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -100,13 +100,13 @@
                                     <h4>Air Conditioner</h4>
                                     <p>Controls the air conditioner</p>
                                     <div class="temperature-control">
-                                        <input type="range" class="temperature-slider" min="16" max="30" value="22" step="1">
+                                        <input type="range" class="temperature-slider" min="16" max="30" value="22" step="1" aria-label="Temperature">
                                         <span class="temperature-text">22°C</span>
                                     </div>
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Air Conditioner">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -128,7 +128,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Main Light">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -141,7 +141,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Bedside Lamp">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -158,7 +158,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Ceiling Fan">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -175,13 +175,13 @@
                                     <h4>Air Conditioner</h4>
                                     <p>Controls the air conditioner</p>
                                     <div class="temperature-control">
-                                        <input type="range" class="temperature-slider" min="16" max="30" value="22" step="1">
+                                        <input type="range" class="temperature-slider" min="16" max="30" value="22" step="1" aria-label="Temperature">
                                         <span class="temperature-text">22°C</span>
                                     </div>
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Air Conditioner">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -203,7 +203,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Main Light">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -216,7 +216,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Counter Light">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -233,7 +233,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Exhaust Fan">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -250,7 +250,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Refrigerator">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -263,7 +263,7 @@
                                 </div>
                                 <div class="device-controls">
                                     <label class="toggle-switch">
-                                        <input type="checkbox" class="toggle-input">
+                                        <input type="checkbox" class="toggle-input" aria-label="Microwave">
                                         <span class="toggle-slider"></span>
                                     </label>
                                 </div>
@@ -276,26 +276,11 @@
                 <section class="commands-section">
                     <h2>Commands</h2>
                     <div class="voice-commands">
-                        <div class="command-item">
-                            <i class="fas fa-lightbulb"></i>
-                            <span>"Turn on the lights in the living room"</span>
-                        </div>
-                        <div class="command-item">
-                            <i class="fas fa-sliders-h"></i>
-                            <span>"Set brightness to 80%"</span>
-                        </div>
-                        <div class="command-item">
-                            <i class="fas fa-fan"></i>
-                            <span>"Turn off the fan"</span>
-                        </div>
-                        <div class="command-item">
-                            <i class="fas fa-thermometer-half"></i>
-                            <span>"Set temperature to 24 degrees"</span>
-                        </div>
-                        <div class="command-item">
-                            <i class="fas fa-door-open"></i>
-                            <span>"Switch to bedroom"</span>
-                        </div>
+                        <button type="button" class="command-item" data-command="Turn on the lights in the living room">Turn on the lights in the living room</button>
+                        <button type="button" class="command-item" data-command="Turn on the smart TV in the living room">Turn on the smart TV in the living room</button>
+                        <button type="button" class="command-item" data-command="Turn off the fan in the bedroom">Turn off the fan in the bedroom</button>
+                        <button type="button" class="command-item" data-command="Set temperature to 24 in the living room">Set temperature to 24 in the living room</button>
+                        <button type="button" class="command-item" data-command="Switch to bedroom">Switch to bedroom</button>
                     </div>
                 </section>
 
@@ -326,6 +311,10 @@
                         </div>
                     </div>
                 </section>
+                <section class="commands-section">
+                    <h2>Activity</h2>
+                    <ul id="activityFeed" aria-live="polite"></ul>
+                </section>
             </div>
         </main>
     </div>
@@ -334,7 +323,7 @@
     <div class="voice-control-section">
         <div class="voice-control-header">
             <h3>Voice Control</h3>
-            <button class="close-voice-control">
+            <button class="close-voice-control" aria-label="Close voice control">
                 <i class="fas fa-times"></i>
             </button>
         </div>
@@ -351,12 +340,14 @@
             </div>
             
             <div class="voice-status">
-                <p id="voiceStatus">Voice control is inactive</p>
+                <p id="voiceStatus" role="status">Use the microphone or type a command.</p>
             </div>
 
-            <div class="voice-messages" id="voiceMessages">
-                <!-- Messages will be added here dynamically -->
-            </div>
+            <form id="commandForm">
+                <label for="typedCommand">Type a command</label>
+                <input id="typedCommand" name="command" placeholder="Turn on the main light" required>
+                <button type="submit" class="voice-btn">Run</button>
+            </form>
 
             <div class="voice-commands">
                 <h4>Recent Commands</h4>
@@ -385,11 +376,11 @@
             <form id="addRoomForm">
                 <div class="form-group">
                     <label for="roomName">Room Name</label>
-                    <input type="text" id="roomName" required>
+                    <input type="text" id="roomName" name="roomName" maxlength="40" required>
                 </div>
                 <div class="form-group">
                     <label for="roomIcon">Room Icon</label>
-                    <select id="roomIcon" required>
+                    <select id="roomIcon" name="roomIcon" required>
                         <option value="fa-couch">Living Room</option>
                         <option value="fa-bed">Bedroom</option>
                         <option value="fa-utensils">Kitchen</option>
@@ -404,45 +395,30 @@
         </div>
     </div>
 
-    <!-- Room Templates for Virtual Room -->
-    <template id="bedroom-template">
-        <div class="room-name">Bedroom</div>
-        <div class="room-icon bedroom">
-            <i class="fas fa-bed"></i>
-        </div>
-        <div class="device-icons">
-            <div class="device-icon" data-device="ceiling-light" data-type="light">
-                <i class="fas fa-lightbulb"></i>
-            </div>
-            <div class="device-icon" data-device="bedside-lamp" data-type="light">
-                <i class="fas fa-lamp"></i>
-            </div>
-            <div class="device-icon" data-device="ceiling-fan" data-type="fan">
-                <i class="fas fa-fan"></i>
-            </div>
-            <div class="device-icon" data-device="ac" data-type="ac">
-                <i class="fas fa-snowflake"></i>
-            </div>
-        </div>
-    </template>
-
-    <template id="kitchen-template">
-        <div class="room-name">Kitchen</div>
-        <div class="room-icon kitchen">
-            <i class="fas fa-utensils"></i>
-        </div>
-        <div class="device-icons">
-            <div class="device-icon" data-device="main-light" data-type="light">
-                <i class="fas fa-lightbulb"></i>
-            </div>
-            <div class="device-icon" data-device="counter-light" data-type="light">
-                <i class="fas fa-lightbulb"></i>
-            </div>
-            <div class="device-icon" data-device="exhaust-fan" data-type="fan">
-                <i class="fas fa-fan"></i>
-            </div>
-            <div class="device-icon" data-device="microwave" data-type="appliance">
-                <i class="fas fa-microwave"></i>
+    <template id="customRoomTemplate">
+        <div class="room-devices">
+            <div class="device-category">
+                <h3>Lighting and climate</h3>
+                <div class="device-card" data-device-id="light">
+                    <div class="device-icon"><i class="fas fa-lightbulb"></i></div>
+                    <div class="device-info"><h4>Light</h4></div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" class="toggle-input" aria-label="Light">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="device" data-device="ac">
+                    <div class="device-icon"><i class="fas fa-snowflake"></i></div>
+                    <div class="device-info">
+                        <h4>Air Conditioner</h4>
+                        <input type="range" class="temperature-slider" min="16" max="30" value="22" aria-label="Temperature">
+                        <span class="temperature-text">22°C</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" class="toggle-input" aria-label="Air conditioner">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
             </div>
         </div>
     </template>
