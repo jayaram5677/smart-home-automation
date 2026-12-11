@@ -100,7 +100,7 @@ class RoomControl {
             name.textContent = this.deviceName(card);
             const status = document.createElement('span');
             status.className = 'device-power-status';
-            button.append(card.querySelector('.device-icon i').cloneNode(), name, status);
+            button.append(card.querySelector('.device-icon > :first-child').cloneNode(true), name, status);
             this.updateVirtualPower(button, toggle.checked);
             button.addEventListener('click', () => this.setPower(card, !toggle.checked));
             this.icons.append(button);
