@@ -92,14 +92,30 @@ class RoomControl {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'device-icon';
-            button.dataset.device = this.deviceId(card);
+            const id = this.deviceId(card);
+            button.dataset.device = id;
+            button.dataset.type = /light|lamp/.test(id) ? 'light' : id.endsWith('fan') ? 'fan' : id;
             button.ariaLabel = this.deviceName(card);
-            button.setAttribute('aria-pressed', String(toggle.checked));
-            button.classList.toggle('active', toggle.checked);
-            button.append(card.querySelector('.device-icon i').cloneNode());
+            const name = document.createElement('span');
+            name.textContent = this.deviceName(card);
+            const status = document.createElement('span');
+            status.className = 'device-power-status';
+            button.append(card.querySelector('.device-icon i').cloneNode(), name, status);
+            this.updateVirtualPower(button, toggle.checked);
             button.addEventListener('click', () => this.setPower(card, !toggle.checked));
             this.icons.append(button);
         }
+        this.updateRoomLighting();
+    }
+
+    updateVirtualPower(button, state) {
+        button.classList.toggle('active', state);
+        button.setAttribute('aria-pressed', String(state));
+        button.querySelector('.device-power-status').textContent = state ? 'On' : 'Off';
+    }
+
+    updateRoomLighting() {
+        this.virtualRoom.classList.toggle('lights-on', Boolean(this.icons.querySelector('[data-type=light].active')));
     }
 
     setPower(card, state, send = true) {
@@ -111,8 +127,8 @@ class RoomControl {
         if (room === this.currentRoom) {
             const icon = Array.from(this.icons.children).find(button => button.dataset.device === this.deviceId(card));
             if (icon) {
-                icon.classList.toggle('active', state);
-                icon.setAttribute('aria-pressed', String(state));
+                this.updateVirtualPower(icon, state);
+                this.updateRoomLighting();
             }
         }
         this.refreshPowerCommands();
