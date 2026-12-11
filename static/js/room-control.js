@@ -8,6 +8,7 @@ class RoomControl {
         this.dialog = document.querySelector('#addRoomModal');
         this.form = document.querySelector('#addRoomForm');
         this.activity = document.querySelector('#activityFeed');
+        this.nextRoomId = 1;
 
         this.navigation.addEventListener('click', event => {
             const button = event.target.closest('.room-nav-btn');
@@ -114,7 +115,19 @@ class RoomControl {
                 icon.setAttribute('aria-pressed', String(state));
             }
         }
+        this.refreshPowerCommands();
         if (send) this.socket.emit('device_control', { room, device: this.deviceId(card), state });
+    }
+
+    refreshPowerCommands() {
+        for (const button of document.querySelectorAll('[data-power-room]')) {
+            const ids = button.dataset.powerDevices.split(' ');
+            const cards = this.cards(button.dataset.powerRoom).filter(card => ids.includes(this.deviceId(card)));
+            const allOn = cards.length > 0 && cards.every(card => card.querySelector('.toggle-input').checked);
+            const command = button.dataset.command.replace(/^Turn (on|off)/, allOn ? 'Turn off' : 'Turn on');
+            button.dataset.command = command;
+            button.textContent = command;
+        }
     }
 
     setTemperature(card, temperature, send = true) {
@@ -137,17 +150,19 @@ class RoomControl {
     addRoom() {
         const input = this.form.elements.roomName;
         const name = input.value.trim();
-        const room = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        if (!room || this.roomButton(room)) {
-            input.setCustomValidity(room ? 'A room with this name already exists.' : 'Enter a room name containing a letter or number.');
+        const duplicate = Array.from(this.navigation.querySelectorAll('button')).some(
+            button => button.textContent.trim().toLowerCase() === name.toLowerCase()
+        );
+        if (!name || duplicate) {
+            input.setCustomValidity(duplicate ? 'A room with this name already exists.' : 'Enter a room name.');
             input.reportValidity();
             return;
         }
+        const room = 'custom-' + this.nextRoomId++;
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'room-nav-btn';
         button.dataset.room = room;
-        button.dataset.icon = this.form.elements.roomIcon.value;
         button.textContent = name;
         this.navigation.append(button);
 

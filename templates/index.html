@@ -276,9 +276,10 @@
                 <section class="commands-section">
                     <h2>Commands</h2>
                     <div class="voice-commands">
-                        <button type="button" class="command-item" data-command="Turn on the lights in the living room">Turn on the lights in the living room</button>
-                        <button type="button" class="command-item" data-command="Turn on the smart TV in the living room">Turn on the smart TV in the living room</button>
-                        <button type="button" class="command-item" data-command="Turn off the fan in the bedroom">Turn off the fan in the bedroom</button>
+                        <button type="button" class="command-item" data-command="Turn on the lights in the living room" data-power-room="living-room" data-power-devices="main-light floor-lamp">Turn on the lights in the living room</button>
+                        <button type="button" class="command-item" data-command="Turn on the smart TV in the living room" data-power-room="living-room" data-power-devices="tv">Turn on the smart TV in the living room</button>
+                        <button type="button" class="command-item" data-command="Turn on the fan in the bedroom" data-power-room="bedroom" data-power-devices="ceiling-fan">Turn on the fan in the bedroom</button>
+                        <button type="button" class="command-item" data-command="Turn on the fan in the kitchen" data-power-room="kitchen" data-power-devices="exhaust-fan">Turn on the fan in the kitchen</button>
                         <button type="button" class="command-item" data-command="Set temperature to 24 in the living room">Set temperature to 24 in the living room</button>
                         <button type="button" class="command-item" data-command="Switch to bedroom">Switch to bedroom</button>
                     </div>
@@ -376,16 +377,7 @@
             <form id="addRoomForm">
                 <div class="form-group">
                     <label for="roomName">Room Name</label>
-                    <input type="text" id="roomName" name="roomName" maxlength="40" required>
-                </div>
-                <div class="form-group">
-                    <label for="roomIcon">Room Icon</label>
-                    <select id="roomIcon" name="roomIcon" required>
-                        <option value="fa-couch">Living Room</option>
-                        <option value="fa-bed">Bedroom</option>
-                        <option value="fa-utensils">Kitchen</option>
-                        <option value="fa-bath">Bathroom</option>
-                    </select>
+                    <input type="text" id="roomName" name="roomName" placeholder="e.g. My Study" maxlength="40" required>
                 </div>
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary">Add Room</button>
