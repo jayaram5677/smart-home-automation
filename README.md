@@ -4,6 +4,8 @@ NexusHome is a dashboard for trying smart-home controls, including room switchin
 
 ## Browser demo
 
+[Open the live NexusHome demo](https://nexushome-jayaram.vercel.app/)
+
 The demo simulates devices in the current browser tab. Its controls do not connect to physical devices or a cloud backend. Reloading resets the demo. Voice input requires a browser with Web Speech API recognition and microphone access. The browser may use its speech provider to transcribe audio.
 
 Build the demo with Node.js:
